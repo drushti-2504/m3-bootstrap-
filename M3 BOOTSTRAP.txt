@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>DAWNTOWN | Premium Sneakers</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+   - * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, 'Inter', -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif; background: #fff; }
+    
+    .navbar-brand {
+      font-size: 26px; font-weight: 800; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #000, #2c2c2c);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .nav-link { font-weight: 500; transition: all 0.2s ease; margin: 0 2px; }
+    .nav-link:hover { border-bottom: 2px solid #000; transform: translateY(-1px); color: #000 !important; }
+    
+    .search-sm { border-radius: 40px; border: 1px solid #ddd; padding: 6px 14px; font-size: 13px; width: 170px; transition: all 0.2s; }
+    .search-sm:focus, .search-sm:hover { border-color: #000; box-shadow: 0 0 0 2px rgba(0,0,0,0.05); width: 190px; outline: none; }
+    .btn-outline-dark-sm { background: #000; color: white; border: none; padding: 6px 20px; border-radius: 40px; font-size: 13px; font-weight: 600; transition: 0.2s; }
+    .btn-outline-dark-sm:hover { background: #2c2c2c; transform: scale(1.02); }
+    
+    .hero-sm { border-radius: 28px; overflow: hidden; margin: 16px 0 32px; position: relative; }
+    .hero-img { width: 100%; max-height: 380px; object-fit: cover; transition: transform 0.3s; }
+    .hero-sm:hover .hero-img { transform: scale(1.01); }
+    .hero-overlay-sm { position: absolute; bottom: 8%; left: 5%; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); padding: 16px 28px; border-radius: 40px; }
+    .hero-overlay-sm h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; margin: 0; color: white; }
+    .hero-overlay-sm p { font-size: 16px; margin: 8px 0 12px; color: #f0f0f0; }
+    .btn-shop-sm { background: white; color: black; border: none; padding: 8px 24px; border-radius: 40px; font-weight: 700; font-size: 14px; transition: 0.2s; }
+    .btn-shop-sm:hover { background: #000; color: white; transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+    
+    .section-header-sm { border-left: 5px solid #000; padding-left: 16px; font-size: 26px; font-weight: 700; margin: 40px 0 20px 0; }
+    
+    .product-card-sm { border: none; border-radius: 24px; background: #fefefe; transition: all 0.3s cubic-bezier(0.2,0,0,1); box-shadow: 0 6px 14px rgba(0,0,0,0.02); border: 1px solid #f0f0f0; height: 100%; padding: 14px; }
+    .product-card-sm:hover { transform: translateY(-6px); box-shadow: 0 20px 28px -10px rgba(0,0,0,0.15); border-color: #ddd; }
+    .product-img-sm { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 20px; transition: transform 0.35s ease; }
+    .product-card-sm:hover .product-img-sm { transform: scale(1.02); }
+    .product-title-sm { font-size: 18px; font-weight: 700; margin: 12px 0 4px; }
+    .product-desc-sm { font-size: 12px; color: #5a5a5a; margin-bottom: 8px; line-height: 1.35; }
+    .price-sm { font-size: 22px; font-weight: 800; margin: 6px 0 8px; color: #000; }
+    .size-group-sm { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; align-items: center; }
+    .size-badge-sm { background: #f5f5f5; padding: 4px 10px; border-radius: 30px; font-size: 12px; cursor: pointer; transition: 0.1s; display: inline-flex; align-items: center; gap: 4px; }
+    .size-badge-sm:hover { background: #eaeaea; }
+    .btn-add-sm { background: #000; color: white; border: none; width: 100%; padding: 9px 0; border-radius: 40px; font-weight: 600; font-size: 13px; transition: 0.2s; margin-top: 6px; }
+    .btn-add-sm:hover { background: #333; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+    
+    .reviews-sm { background: #fafafa; border-radius: 32px; padding: 32px 24px; margin: 40px 0; }
+    .review-card-sm { background: white; padding: 18px; border-radius: 24px; transition: 0.2s; height: 100%; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .review-card-sm:hover { transform: scale(1.01); box-shadow: 0 12px 20px rgba(0,0,0,0.05); }
+    .review-name-sm { font-weight: 700; font-size: 16px; }
+    .stars-sm { color: #f5b042; font-size: 16px; letter-spacing: 1px; margin: 6px 0; }
+    
+    .footer-sm { background: #0c0c0c; color: #ccc; padding: 36px 24px 24px; margin-top: 40px; border-radius: 28px 28px 0 0; font-size: 13px; }
+    .footer-sm h6 { color: white; font-weight: 600; margin-bottom: 14px; }
+    .footer-sm a { color: #ccc; text-decoration: none; transition: 0.2s; }
+    .footer-sm a:hover { color: white; }
+    hr { opacity: 0.2; margin: 24px 0; }
+    @media (max-width: 768px) {
+      .hero-overlay-sm h1 { font-size: 24px; }
+      .hero-overlay-sm { padding: 10px 20px; }
+      .section-header-sm { font-size: 22px; }
+      .search-sm { width: 130px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-white py-2 border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">DAWNTOWN</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navSmall" aria-label="Toggle">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navSmall">
+      <ul class="navbar-nav mx-auto gap-2 mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#men">Men</a></li>
+        <li class="nav-item"><a class="nav-link" href="#women">Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kids">Kids</a></li>
+        <li class="nav-item"><a class="nav-link" href="#new">New</a></li>
+      </ul>
+      <div class="d-flex gap-2 align-items-center">
+        <input type="text" class="search-sm" placeholder="Search...">
+        <button class="btn-outline-dark-sm">Login</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="hero-sm">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1200&h=450&fit=crop" alt="hero sneakers">
+    <div class="hero-overlay-sm">
+      <h1>STEP INTO STYLE</h1>
+      <p>Explore the Latest Sneakers</p>
+      <button class="btn-shop-sm">Shop Now →</button>
+    </div>
+  </div>
+
+  <h2 class="section-header-sm" id="men">Men's Collection</h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="product-card-sm">
+        <img class="product-img-sm" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" alt="Air Flex">
+        <h3 class="product-title-sm">Air Flex</h3>
+        <p class="product-desc-sm">Responsive cushioning, breathable mesh</p>
+        <div class="price-sm">₹8,999</div>
+        <div class="size-group-sm"><span class="small fw-semibold">Size:</span>
+          <label class="size-badge-sm"><input type="radio" name="men1">6</label>
+          <label class="size-badge-sm"><input type="radio" name="men1">7</label>
+          <label class="size-badge-sm"><input type="radio" name="men1">8</label>
+          <label class="size-badge-sm"><input type="radio" name="men1">9</label>
+          <label class="size-badge-sm"><input type="radio" name="men1">10</label>
+        </div>
+        <button class="btn-add-sm">Add to Cart</button>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="product-card-sm">
+        <img class="product-img-sm" src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&h=400&fit=crop" alt="Street Pro">
+        <h3 class="product-title-sm">Street Pro</h3>
+        <p class="product-desc-sm">Durable outsole, street-ready style</p>
+        <div class="price-sm">₹10,499</div>
+        <div class="size-group-sm"><span class="small fw-semibold">Size:</span>
+          <label class="size-badge-sm"><input type="radio" name="men2">6</label>
+          <label class="size-badge-sm"><input type="radio" name="men2">7</label>
+          <label class="size-badge-sm"><input type="radio" name="men2">8</label>
+          <label class="size-badge-sm"><input type="radio" name="men2">9</label>
+          <label class="size-badge-sm"><input type="radio" name="men2">10</label>
+        </div>
+        <button class="btn-add-sm">Add to Cart</button>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="product-card-sm">
+        <img class="product-img-sm" src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=400&fit=crop" alt="Zoom X">
+        <h3 class="product-title-sm">Zoom X</h3>
+        <p class="product-desc-sm">Carbon plate, race-day energy return</p>
+        <div class="price-sm">₹12,499</div>
+        <div class="size-group-sm"><span class="small fw-semibold">Size:</span>
+          <label class="size-badge-sm"><input type="radio" name="men3">6</label>
+          <label class="size-badge-sm"><input type="radio" name="men3">7</label>
+          <label class="size-badge-sm"><input type="radio" name="men3">8</label>
+          <label class="size-badge-sm"><input type="radio" name="men3">9</label>
+          <label class="size-badge-sm"><input type="radio" name="men3">10</label>
+        </div>
+        <button class="btn-add-sm">Add to Cart</button>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="product-card-sm">
+        <img class="product-img-sm" src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400&h=400&fit=crop" alt="Urban Runner">
+        <h3 class="product-title-sm">Urban Runner</h3>
+        <p class="product-desc-sm">Knit upper, lightweight everyday</p>
+        <div class="price-sm">₹7,299</div>
+        <div class="size-group-sm"><span class="small fw-semibold">Size:</span>
+          <label class="size-badge-sm"><input type="radio" name="men4">6</label>
+          <label class="size-badge-sm"><input type="radio" name="men4">7</label>
+          <label class="size-badge-sm"><input type="radio" name="men4">8</label>
+          <label class="size-badge-sm"><input type="radio" name="men4">9</label>
+          <label class="size-badge-sm"><input type="radio" name="men4">10</label>
+        </div>
+        <button class="btn-add-sm">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="section-header-sm" id="women">Women's Collection</h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop" alt="Lumina"><h3 class="product-title-sm">Lumina Run</h3><p class="product-desc-sm">Lightweight foam, sleek design</p><div class="price-sm">₹8,199</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="w1">6</label><label class="size-badge-sm"><input type="radio" name="w1">7</label><label class="size-badge-sm"><input type="radio" name="w1">8</label><label class="size-badge-sm"><input type="radio" name="w1">9</label><label class="size-badge-sm"><input type="radio" name="w1">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1562183241-b937e95585b6?w=400&h=400&fit=crop" alt="Aura Flex"><h3 class="product-title-sm">Aura Flex</h3><p class="product-desc-sm">Breathable knit, memory foam</p><div class="price-sm">₹9,499</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="w2">6</label><label class="size-badge-sm"><input type="radio" name="w2">7</label><label class="size-badge-sm"><input type="radio" name="w2">8</label><label class="size-badge-sm"><input type="radio" name="w2">9</label><label class="size-badge-sm"><input type="radio" name="w2">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop" alt="Stellar Pro"><h3 class="product-title-sm">Stellar Pro</h3><p class="product-desc-sm">Precision fit, responsive cushion</p><div class="price-sm">₹11,999</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="w3">6</label><label class="size-badge-sm"><input type="radio" name="w3">7</label><label class="size-badge-sm"><input type="radio" name="w3">8</label><label class="size-badge-sm"><input type="radio" name="w3">9</label><label class="size-badge-sm"><input type="radio" name="w3">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1597045566677-4c61e2c1aecc?w=400&h=400&fit=crop" alt="Zen Runner"><h3 class="product-title-sm">Zen Runner</h3><p class="product-desc-sm">Eco-friendly, plush step</p><div class="price-sm">₹7,799</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="w4">6</label><label class="size-badge-sm"><input type="radio" name="w4">7</label><label class="size-badge-sm"><input type="radio" name="w4">8</label><label class="size-badge-sm"><input type="radio" name="w4">9</label><label class="size-badge-sm"><input type="radio" name="w4">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+  </div>
+
+\  <h2 class="section-header-sm" id="kids">Kids' Collection</h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&h=400&fit=crop" alt="Mini Zoom"><h3 class="product-title-sm">Mini Zoom</h3><p class="product-desc-sm">Durable grip, fun outsole</p><div class="price-sm">₹4,999</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="k1">6</label><label class="size-badge-sm"><input type="radio" name="k1">7</label><label class="size-badge-sm"><input type="radio" name="k1">8</label><label class="size-badge-sm"><input type="radio" name="k1">9</label><label class="size-badge-sm"><input type="radio" name="k1">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=400&h=400&fit=crop" alt="Trail Blaze"><h3 class="product-title-sm">Trail Blaze</h3><p class="product-desc-sm">Rugged outsole, adventure-ready</p><div class="price-sm">₹5,499</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="k2">6</label><label class="size-badge-sm"><input type="radio" name="k2">7</label><label class="size-badge-sm"><input type="radio" name="k2">8</label><label class="size-badge-sm"><input type="radio" name="k2">9</label><label class="size-badge-sm"><input type="radio" name="k2">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1605281317010-fe4ffe1c81e3?w=400&h=400&fit=crop" alt="Star Runner"><h3 class="product-title-sm">Star Runner</h3><p class="product-desc-sm">Breathable mesh, colorful</p><div class="price-sm">₹4,299</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="k3">6</label><label class="size-badge-sm"><input type="radio" name="k3">7</label><label class="size-badge-sm"><input type="radio" name="k3">8</label><label class="size-badge-sm"><input type="radio" name="k3">9</label><label class="size-badge-sm"><input type="radio" name="k3">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1605348532760-8b74d2f5fde2?w=400&h=400&fit=crop" alt="Speedster"><h3 class="product-title-sm">Speedster</h3><p class="product-desc-sm">Quick-dry, lightweight bounce</p><div class="price-sm">₹5,899</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="k4">6</label><label class="size-badge-sm"><input type="radio" name="k4">7</label><label class="size-badge-sm"><input type="radio" name="k4">8</label><label class="size-badge-sm"><input type="radio" name="k4">9</label><label class="size-badge-sm"><input type="radio" name="k4">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+  </div>
+
+  <h2 class="section-header-sm" id="new">New Arrivals 🔥</h2>
+  <div class="row g-3">
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&h=400&fit=crop" alt="Neo Surge"><h3 class="product-title-sm">Neo Surge</h3><p class="product-desc-sm">Future-forward, vapor cushion</p><div class="price-sm">₹13,499</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="n1">6</label><label class="size-badge-sm"><input type="radio" name="n1">7</label><label class="size-badge-sm"><input type="radio" name="n1">8</label><label class="size-badge-sm"><input type="radio" name="n1">9</label><label class="size-badge-sm"><input type="radio" name="n1">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop" alt="Orbit Knit"><h3 class="product-title-sm">Orbit Knit</h3><p class="product-desc-sm">Sock-like fit, breathable zones</p><div class="price-sm">₹10,999</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="n2">6</label><label class="size-badge-sm"><input type="radio" name="n2">7</label><label class="size-badge-sm"><input type="radio" name="n2">8</label><label class="size-badge-sm"><input type="radio" name="n2">9</label><label class="size-badge-sm"><input type="radio" name="n2">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1551107696-a4b0c5a8691a?w=400&h=400&fit=crop" alt="Cyber Court"><h3 class="product-title-sm">Cyber Court</h3><p class="product-desc-sm">Retro-future hybrid, high rebound</p><div class="price-sm">₹12,299</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="n3">6</label><label class="size-badge-sm"><input type="radio" name="n3">7</label><label class="size-badge-sm"><input type="radio" name="n3">8</label><label class="size-badge-sm"><input type="radio" name="n3">9</label><label class="size-badge-sm"><input type="radio" name="n3">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+    <div class="col-6 col-md-4 col-lg-3"><div class="product-card-sm"><img class="product-img-sm" src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&h=400&fit=crop" alt="Solar Glide"><h3 class="product-title-sm">Solar Glide</h3><p class="product-desc-sm">Energized foam, reflective details</p><div class="price-sm">₹11,799</div><div class="size-group-sm"><span class="small fw-semibold">Size:</span><label class="size-badge-sm"><input type="radio" name="n4">6</label><label class="size-badge-sm"><input type="radio" name="n4">7</label><label class="size-badge-sm"><input type="radio" name="n4">8</label><label class="size-badge-sm"><input type="radio" name="n4">9</label><label class="size-badge-sm"><input type="radio" name="n4">10</label></div><button class="btn-add-sm">Add to Cart</button></div></div>
+  </div>
+
+  <div class="reviews-sm">
+    <h3 class="text-center fw-bold mb-3" style="font-size: 26px;">Customer Reviews</h3>
+    <div class="row g-3">
+      <div class="col-6 col-md-3"><div class="review-card-sm"><div class="review-name-sm">Rahul Mehta</div><div class="stars-sm">⭐⭐⭐⭐⭐</div><p class="small mb-0">"Air Flex is incredibly comfy!"</p></div></div>
+      <div class="col-6 col-md-3"><div class="review-card-sm"><div class="review-name-sm">Anjali Sharma</div><div class="stars-sm">⭐⭐⭐⭐⭐</div><p class="small mb-0">"Lumina Run — perfect cushioning."</p></div></div>
+      <div class="col-6 col-md-3"><div class="review-card-sm"><div class="review-name-sm">Kunal Desai</div><div class="stars-sm">⭐⭐⭐⭐½</div><p class="small mb-0">"Zoom X gave me a new PR."</p></div></div>
+      <div class="col-6 col-md-3"><div class="review-card-sm"><div class="review-name-sm">Simran Kaur</div><div class="stars-sm">⭐⭐⭐⭐⭐</div><p class="small mb-0">"Kids love Mini Zoom! Durable."</p></div></div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer-sm">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4"><h6>Customer Service</h6><p>📞 +91 1800 202 4664</p><p>✉️ support@dawntown.com</p></div>
+      <div class="col-md-4"><h6>Social Media</h6><p><i class="bi bi-instagram"></i> @dawntown</p><p><i class="bi bi-twitter-x"></i> @dawntown</p></div>
+      <div class="col-md-4"><h6>Quick Links</h6><p><a href="#">Order Tracking</a></p><p><a href="#">Returns</a></p><p><a href="#">Size Guide</a></p></div>
+    </div>
+    <hr>
+    <div class="copyright text-center">© 2026 DAWNTOWN. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
